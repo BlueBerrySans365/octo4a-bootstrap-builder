@@ -5,7 +5,7 @@ on:
     inputs:
       octoprint-version:
         description: 'OctoPrint version'
-        default: '1.10.0'
+        default: '2.0.3'
         type: string
       build-type:
         description: Build type
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        arch: [x86_64, i686, aarch64, armv7a]
+        arch: [aarch64]
     steps:
       - name: Checkout the code
         uses: actions/checkout@v4
@@ -68,7 +68,4 @@ jobs:
           body: Octo4a bootstrap ${{ env.SHORT_SHA }} bundled with OctoPrint ${{ github.event.inputs.octoprint-version }}
           tag_name: v${{ env.SHORT_SHA }}-${{ github.event.inputs.octoprint-version }}
           files: |
-            bootstrap-${{ env.SHORT_SHA }}-i686/bootstrap-${{ github.event.inputs.octoprint-version }}-i686.zip
-            bootstrap-${{ env.SHORT_SHA }}-x86_64/bootstrap-${{ github.event.inputs.octoprint-version }}-x86_64.zip
             bootstrap-${{ env.SHORT_SHA }}-aarch64/bootstrap-${{ github.event.inputs.octoprint-version }}-aarch64.zip
-            bootstrap-${{ env.SHORT_SHA }}-armv7a/bootstrap-${{ github.event.inputs.octoprint-version }}-armv7a.zip
